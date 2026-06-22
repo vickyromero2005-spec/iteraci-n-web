@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Juego HTML5 de salto de obstáculos. PWA instalable y usable offline." />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SaltoObst" />
+    <meta name="application-name" content="SaltoObst" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Salto de Obstáculos — PWA</title>
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>salto de obstáculos</h1>
+        <p class="subtitle">
+          PWA instalable y <strong>offline</strong>. Cada acción genera un
+          <strong>evento</strong> acumulado durante la partida.
+        </p>
+      </div>
+      <div class="pwa-bar">
+        <span class="status-pill" id="onlineStatus" data-state="on">En línea</span>
+        <span class="status-pill" id="swStatus" data-state="pending">SW…</span>
+        <button type="button" class="btn-install" id="btnInstalar" hidden>
+          Instalar app
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="game-wrap">
+        <canvas id="gameCanvas" width="480" height="280" aria-label="Área de juego"></canvas>
+        <div class="hud">
+          <span class="score">Puntos: <span id="puntosHud">0</span></span>
+          <span class="hint">Espacio / clic — saltar · Nueva partida al perder</span>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h2>Eventos de esta partida</h2>
+        <ul class="event-list" id="listaEventos"></ul>
+
+        <div class="config">
+          <label for="serverUrl">URL del servidor (requiere conexión)</label>
+          <input
+            type="url"
+            id="serverUrl"
+            placeholder="https://tu-api.com/api/eventos"
+            autocomplete="off"
+          />
+          <label for="playerId" class="label-spaced">ID de jugador (opcional)</label>
+          <input type="text" id="playerId" placeholder="alumno_01" autocomplete="off" />
+          <div class="actions">
+            <button type="button" class="btn-primary" id="btnEnviar">
+              Enviar eventos acumulados al servidor
+            </button>
+            <button type="button" class="btn-secondary" id="btnReiniciarAcum">
+              Vaciar acumulador (sin empezar partida)
+            </button>
+          </div>
+          <div id="logServidor" class="log-area" role="status"></div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      TP3 PWA: <code>manifest.json</code> (20+ propiedades), <code>service-worker.js</code>,
+      instalable en móvil/escritorio. Verificar en DevTools → Application y en
+      <a href="https://www.pwabuilder.com/" target="_blank" rel="noopener">pwabuilder.com</a>.
+    </footer>
+
+    <script src="/pwa.js" defer></script>
+    <script src="/game.js" defer></script>
+  </body>
+</html>

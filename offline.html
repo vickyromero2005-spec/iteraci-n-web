@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <title>Sin conexión — Salto de Obstáculos</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .offline-wrap {
+        max-width: 28rem;
+        margin: 4rem auto;
+        text-align: center;
+        padding: 2rem;
+        background: #121820;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .offline-wrap h1 {
+        text-transform: none;
+        font-size: 1.4rem;
+      }
+      .offline-wrap p {
+        color: rgba(232, 238, 244, 0.72);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="offline-wrap">
+      <h1>Estás sin conexión</h1>
+      <p>
+        El juego sigue disponible si ya lo abriste antes con conexión. Vuelve a intentar cuando
+        recuperes la red o abre la app instalada.
+      </p>
+      <button type="button" class="btn-primary" onclick="location.href='/index.html'">
+        Ir al juego
+      </button>
+    </div>
+  </body>
+</html>
